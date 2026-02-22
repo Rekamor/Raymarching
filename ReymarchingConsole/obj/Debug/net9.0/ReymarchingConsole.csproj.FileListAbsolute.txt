@@ -19,3 +19,5 @@
 /home/rek/Рабочий стол/C#/ReymarchingConsole/ReymarchingConsole/bin/Debug/net9.0/runtimes/win/lib/net9.0/Microsoft.Win32.SystemEvents.dll
 /home/rek/Рабочий стол/C#/ReymarchingConsole/ReymarchingConsole/obj/Debug/net9.0/ReymarchingConsole.csproj.AssemblyReference.cache
 /home/rek/Рабочий стол/C#/ReymarchingConsole/ReymarchingConsole/obj/Debug/net9.0/Reymarch.82FD3C77.Up2Date
+/home/rek/Рабочий стол/C#/ReymarchingConsole/ReymarchingConsole/bin/Debug/net9.0/SixLabors.ImageSharp.dll
+/home/rek/Рабочий стол/C#/ReymarchingConsole/ReymarchingConsole/obj/Debug/net9.0/ReymarchingConsole.sourcelink.json

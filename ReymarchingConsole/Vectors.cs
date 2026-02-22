@@ -13,7 +13,7 @@ public struct Vector3D
     public Vector3D Normalized()
     {
         double mod = Length();
-        if (mod == 0) return new Vector3D(0);
+        if (mod == 0) throw new Exception("Zero vector");
         return this / mod;
     }
 
@@ -37,7 +37,7 @@ public struct Vector3D
     {
         if (X == 0 && Z == 0)
         {
-            throw new Exception("Vector Format Exception");
+            throw new Exception("Invalid vector");
         }
         if (Y == 0)
         {
