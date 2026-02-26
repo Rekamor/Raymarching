@@ -5,12 +5,12 @@ namespace RaymarchingConsole;
 
 public static class Funcs
 {
-    public static double Range(double value, double min, double max)
+    public static double Clamp(double value, double min, double max)
     {
         return Math.Min(Math.Max(value, min), max);
     }
     
-    public static double Range(double value, double max)
+    public static double Clamp(double value, double max)
     {
         return Math.Min(Math.Max(value, 0), max);
     }
@@ -51,8 +51,9 @@ public static class Funcs
         }
     }
 
-    public static double SmoothMin(double a, double b, double k)
+    public static double SoftMin(double a, double b, double k)
     {
+        if(k == 0) return Math.Min(a, b);
         k *= 4.0;
         double x = (b-a)/k;
         double g = (x> 1.0) ? x :
@@ -64,6 +65,11 @@ public static class Funcs
     public static double Circle(double radius, Vector2D pos, Vector2D camPos)
     {
         return (pos - camPos).Length() - radius;
+    }
+
+    public static int Cell(Vector3D pos)
+    {
+        return (Mod(pos.X, 2) - 1) * (Mod(pos.Y, 2) - 1) * (Mod(pos.Z, 2) - 1) > 0 ? 1 : 0;
     }
 }
 
@@ -102,6 +108,10 @@ public class Ball : RaymarchingObj
     {
         return (Position - point).Length() - Radius;
     }
+    public override Vector3D GetColor(Vector3D point)
+    {
+        return ObjColor;
+    }
     public double Radius { get; set; }
     public Vector3D Position { get; set; }
 }
@@ -126,6 +136,11 @@ public class Cube : RaymarchingObj
     {
         Vector3D q = Funcs.Abs(point - Position) - new Vector3D(Size);
         return Funcs.Max(q, new Vector3D(0)).Length() + Math.Min(Math.Max(q.X, Math.Max(q.Y, q.Z)), 0);
+    }
+    
+    public override Vector3D GetColor(Vector3D point)
+    {
+        return ObjColor;
     }
 
     public double Size { get; set; }
@@ -154,6 +169,11 @@ public class Torus : RaymarchingObj
         Vector2D q = new Vector2D(Funcs.Circle(Radius, Position.XZ(), point.XZ()), point.Y - Position.Y);
         return q.Length() - Size;
     }
+
+    public override Vector3D GetColor(Vector3D point)
+    {
+        return ObjColor;
+    }
     public double Radius { get; set; }
     public double Size { get; set; }
     public Vector3D Position { get; set; }
@@ -175,5 +195,9 @@ public class Plane : RaymarchingObj
     public override double GetDistance(Vector3D point)
     {
         return point.Y - Y;
+    }
+    public override Vector3D GetColor(Vector3D point)
+    {
+        return ObjColor;
     }
 }

@@ -25,6 +25,8 @@ public struct Vector3D
     
     public static Vector3D operator -(Vector3D a, Vector3D b) { return new Vector3D(a.X - b.X, a.Y - b.Y, a.Z - b.Z); }
     
+    public static Vector3D operator -(Vector3D a) { return a * -1;} 
+    
     public static Vector3D operator *(Vector3D a, Vector3D b) { return new Vector3D(a.X * b.X, a.Y * b.Y, a.Z * b.Z); }
     
     public static Vector3D operator *(Vector3D a, double b) { return new Vector3D(a.X * b, a.Y * b, a.Z * b); }
@@ -59,6 +61,8 @@ public struct Vector3D
     public static double Dot(Vector3D a, Vector3D b){ return a.X * b.X + a.Y * b.Y + a.Z * b.Z; }
     
     public double Length() { return Math.Sqrt(X * X + Y * Y + Z * Z); }
+    
+    public double Distance(Vector3D vec) { return (this - vec).Length(); }
 
     public override string ToString()
     {
@@ -94,6 +98,8 @@ public class Vector2D
     
     public static Vector2D operator /(Vector2D a,  double b) { return new Vector2D(a.X / b, a.Y / b); }
     public double Length() { return Math.Sqrt(X * X + Y * Y); }
+    
+    public double Distance(Vector2D vec) { return (this - vec).Length(); }
 
     public override string ToString()
     {
